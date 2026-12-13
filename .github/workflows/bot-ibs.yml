@@ -1,0 +1,41 @@
+# Bot IBS - paper trading w chmurze (wirtualne transakcje, bez brokera).
+# Uruchamia sie w dni robocze ok. 15:20 czasu nowojorskiego (21:20 w Polsce), czeka do 15:50,
+# podejmuje decyzje i zapisuje stan oraz dziennik w repozytorium.
+# Dwa wpisy cron, bo GitHub liczy w UTC, a w USA zmienia sie czas letni/zimowy.
+# Uruchomienie poza oknem decyzji tylko rozlicza poprzednie dni.
+name: Bot IBS
+
+on:
+  schedule:
+    - cron: "20 19 * * 1-5"   # 15:20 NY w czasie letnim (EDT)
+    - cron: "20 20 * * 1-5"   # 15:20 NY w czasie zimowym (EST)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-ibs
+  cancel-in-progress: false
+
+jobs:
+  paper-trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pandas yfinance
+      - name: Decyzja dnia
+        run: python paper_ibs.py --cloud
+      - name: Zapis stanu i dziennika
+        run: |
+          git config user.name "bot-ibs"
+          git config user.email "bot-ibs@users.noreply.github.com"
+          git add state.json status.json journal.csv signals.csv panel/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Brak zmian"; exit 0; fi
+          git commit -m "Bot IBS: stan po $(TZ=America/New_York date +%Y-%m-%d\ %H:%M) NY"
+          git pull --rebase
+          git push

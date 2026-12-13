@@ -1,0 +1,5 @@
+bot.log
+bot.lock
+podglad.json
+*.tmp
+__pycache__/

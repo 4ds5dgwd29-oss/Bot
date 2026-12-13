@@ -1,0 +1,49 @@
+{
+ "updated_pl": "2026-12-13 00:55",
+ "market_open": false,
+ "rows": [
+  {
+   "instrument": "S&P 500 (SPY)",
+   "ticker": "SPY",
+   "session": "2026-12-11",
+   "last_bar_ny": "15:59",
+   "price": 705.37,
+   "day_high": 711.43,
+   "day_low": 701.8,
+   "ibs": 0.371,
+   "signal_now": false,
+   "position": "brak",
+   "entry_price": null
+  },
+  {
+   "instrument": "Nasdaq 100 (QQQ)",
+   "ticker": "QQQ",
+   "session": "2026-12-11",
+   "last_bar_ny": "15:59",
+   "price": 640.41,
+   "day_high": 645.28,
+   "day_low": 631.67,
+   "ibs": 0.642,
+   "signal_now": false,
+   "position": "brak",
+   "entry_price": null
+  },
+  {
+   "instrument": "Russell 2000 (IWM)",
+   "ticker": "IWM",
+   "session": "2026-12-11",
+   "last_bar_ny": "15:59",
+   "price": 263.2,
+   "day_high": 266.39,
+   "day_low": 262.33,
+   "ibs": 0.214,
+   "signal_now": false,
+   "position": "brak",
+   "entry_price": null
+  }
+ ],
+ "equity": 100000.0,
+ "start_capital": 100000.0,
+ "started": "2026-12-13",
+ "open_positions": 0
+}
