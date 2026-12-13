@@ -34,7 +34,9 @@ jobs:
         run: |
           git config user.name "bot-ibs"
           git config user.email "bot-ibs@users.noreply.github.com"
-          git add state.json status.json journal.csv signals.csv panel/ 2>/dev/null || true
+          for f in state.json status.json journal.csv signals.csv panel; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then echo "Brak zmian"; exit 0; fi
           git commit -m "Bot IBS: stan po $(TZ=America/New_York date +%Y-%m-%d\ %H:%M) NY"
           git pull --rebase
