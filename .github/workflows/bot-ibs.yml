@@ -6,9 +6,10 @@
 name: Bot IBS
 
 on:
-  schedule:
-    - cron: "20 19 * * 1-5"   # 15:20 NY w czasie letnim (EDT)
-    - cron: "20 20 * * 1-5"   # 15:20 NY w czasie zimowym (EST)
+  # Harmonogram WYLACZONY na prosbe uzytkownika. Aby wlaczyc ponownie, odkomentuj 3 linie ponizej.
+  # schedule:
+  #   - cron: "20 19 * * 1-5"   # 15:20 NY w czasie letnim (EDT)
+  #   - cron: "20 20 * * 1-5"   # 15:20 NY w czasie zimowym (EST)
   workflow_dispatch: {}
 
 permissions:
